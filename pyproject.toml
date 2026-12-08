@@ -1,0 +1,91 @@
+[build-system]
+requires = ["setuptools>=77.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "FavExtract"
+version = "1.0.0"
+description = "Local-first converter between browser bookmark exports (Netscape HTML / Firefox JSON) and Windows .url shortcut folders."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.txt"]
+authors = [
+    { name = "Lukas Geiger" }
+]
+keywords = [
+    "bookmarks",
+    "favorites",
+    "url-shortcuts",
+    "netscape-bookmarks",
+    "firefox-json",
+    "chrome-bookmarks",
+    "windows",
+    "desktop-app",
+    "tkinter",
+    "local-first",
+    "offline-first",
+    "zero-egress",
+    "cli",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Utilities",
+    "Topic :: Internet :: WWW/HTTP",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dnd = [
+    "tkinterdnd2>=0.3.0"
+]
+dev = [
+    "pytest>=9.1.1",
+    "Pillow>=13.0.0; python_version >= '3.11'",
+    "Pillow>=12.3.0; python_version < '3.11'",
+    "ruff>=0.9.0",
+    "tomli>=2.0.0; python_version < '3.11'",
+]
+
+[project.scripts]
+favextract = "FavoritenExtraktor:main"
+
+[project.urls]
+Homepage = "https://github.com/13upto200/FavExtract"
+Repository = "https://github.com/13upto200/FavExtract"
+Documentation = "https://github.com/13upto200/FavExtract#readme"
+Issues = "https://github.com/13upto200/FavExtract/issues"
+Changelog = "https://github.com/13upto200/FavExtract/blob/main/CHANGELOG.md"
+Contributing = "https://github.com/13upto200/FavExtract/blob/main/CONTRIBUTING.md"
+Security = "https://github.com/13upto200/FavExtract/blob/main/SECURITY.md"
+Notice = "https://github.com/13upto200/FavExtract/blob/main/NOTICE"
+"Product Skill" = "https://github.com/13upto200/FavExtract/blob/main/SKILL.md"
+"LLM Ready" = "https://github.com/13upto200/FavExtract/blob/main/llms.txt"
+"Parent Organization" = "https://github.com/13upto200"
+"Sibling Project (RSS-BOOKSTORE)" = "https://github.com/13upto200/RSS-BOOKSTORE"
+
+[tool.setuptools]
+py-modules = ["FavoritenExtraktor"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra -v"
+norecursedirs = [".git", ".venv", "venv", "build", "dist", ".pytest_cache", ".ruff_cache", "_reports"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]

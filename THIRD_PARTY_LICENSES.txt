@@ -1,0 +1,37 @@
+THIRD-PARTY LICENSES & LEVEL 1 SBOM NOTICE
+Project: 13upto200/FavExtract
+Audited: 2026-12-08
+Repository Version: 1.0.0
+Repository License: MIT License (see LICENSE)
+Repository Attribution Notice: NOTICE (see NOTICE)
+Contributing Guidelines: CONTRIBUTING.md (see CONTRIBUTING.md)
+Architecture & Privacy: 100% Local-First, Zero-Egress, Pure Python Standard Library Core, Strict http(s) Allowlist
+
+================================================================================
+1. RUNTIME DEPENDENCIES
+================================================================================
+
+Component               | Version / Constraint | License  | Usage Scope                  | Upstream
+------------------------+----------------------+----------+------------------------------+-----------------------
+Python Standard Library | >=3.10               | PSFL-2.0 | HTML/JSON parse, GUI, CLI    | python/cpython
+tkinterdnd2 (optional)  | >=0.3.0              | BSD-3    | Optional GUI drag-and-drop   | petasis/tkinterdnd2
+
+================================================================================
+2. DEVELOPMENT, TEST & PACKAGING DEPENDENCIES
+================================================================================
+
+Component               | Version / Constraint | License        | Usage Scope                  | Upstream
+------------------------+----------------------+----------------+------------------------------+-----------------------
+pytest                  | >=9.1.1              | MIT            | Automated test suite         | pytest-dev/pytest
+Pillow                  | >=12.3.0 / >=13.0.0  | HPND           | Icon dimension asset tests   | python-pillow/Pillow
+ruff                    | >=0.9.0              | MIT            | Static code hygiene linting  | astral-sh/ruff
+tomli (Python <3.11)    | >=2.0.0              | MIT            | PEP 621/639 TOML test parse  | hukkin/tomli
+PyInstaller (optional)  | >=6.0.0              | GPL-2.0-w-Exc  | Standalone Windows EXE build | pyinstaller/pyinstaller
+
+================================================================================
+3. COMPLIANCE SUMMARY
+================================================================================
+- Zero network telemetry or outbound requests (INV-LOCAL-01).
+- Unprivileged execution (standard user mode, no UAC elevation required).
+- Permissive runtime dependencies only (PSFL-2.0; optional BSD-3-Clause).
+- Statutory limitation per § 521 BGB (Gefälligkeitsrecht / gratuitous gift).

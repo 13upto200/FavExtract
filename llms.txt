@@ -1,0 +1,54 @@
+# FavExtract (13upto200/FavExtract)
+
+> Local-first desktop application, headless CLI, and Python library converting between browser bookmark exports (Netscape HTML / Firefox JSON) and Windows `.url` shortcut folders.
+
+## Repository
+- Primary Repository: https://github.com/13upto200/FavExtract
+- Organization: https://github.com/13upto200
+- Active Version: 1.0.0
+- License: MIT License (`LICENSE`, attribution in `NOTICE`)
+- Scope: Local-first desktop & CLI bookmark utility (Windows 10/11 primary `.url` target, Python 3.10+ stdlib core)
+
+## Last-checked: 2026-12-08
+
+## Disambiguation & Relationship to `13upto200/RSS-BOOKSTORE`
+- **`FavExtract` (`13upto200/FavExtract`)** is a standalone offline bookmark converter and selector. Users load Chrome/Edge Netscape HTML or Firefox JSON exports (or existing Windows `.url` folder trees), inspect and cherry-pick individual bookmarks or subtrees in a desktop GUI or run headless CLI conversions (`inspect`, `export`, `reverse`), copy filtered URL lists to the clipboard, and roundtrip `.url` folders back into browser-importable HTML.
+- **`RSS-BOOKSTORE` (`13upto200/RSS-BOOKSTORE`)** reuses FavExtract's hardened URL/filename primitives (`favextract_core.py`) inside a Chromium extension + native messaging host for continuous feed/bookmark syncing, whereas FavExtract provides the standalone file-export, selective curation GUI, clipboard formatter, and `.url → HTML` reverse converter that `RSS-BOOKSTORE` does not replace.
+
+## Install & Verify Commands (Machine-Readable)
+```bash
+git clone https://github.com/13upto200/FavExtract.git
+cd FavExtract
+pip install -r requirements-test.txt
+pip install -e .
+python FavoritenExtraktor.py --version
+python FavoritenExtraktor.py inspect --input tests/fixtures/sample.html --json
+python -m pytest -q
+```
+
+## Target Personas & Comparative Advantage
+- **[PERSONA-01] Windows Desktop Users:** Converts browser exports into native Explorer `.url` shortcut trees and restores `.url` folders back into any browser.
+- **[PERSONA-02] Browser Migrators & Archivists:** Extracts curated bookmark subsets via multi-state Treeview (`checked`, `unchecked`, `mixed`) instead of exporting entire profiles blindly.
+- **[PERSONA-03] Privacy & Security Operators:** Zero network egress, strict `http(s)://` allowlist (`normalize_http_url`), CR/LF shortcut-injection prevention, Windows reserved device-name guard (`CON`, `PRN`, `AUX`, `NUL`, `COM1–9`, `LPT1–9`), and non-destructive collision handling.
+- **[PERSONA-04] Autonomous AI Agents:** Headless CLI (`--version`, `inspect --json`, `export --json`, `reverse --json`), zero external runtime dependencies, and deterministic JSON receipts (`SKILL.md`).
+
+## Core Invariants
+1. **INV-LOCAL-01 (Zero-Egress & Stdlib Core):** Zero network calls, zero telemetry, pure Python 3.10+ stdlib core (`tkinterdnd2` strictly optional).
+2. **INV-SEC-01 (HTTP(S) Allowlist & Anti-CRLF Injection):** `normalize_http_url()` rejects `javascript:`, `file:`, `data:`, `place:`, and `\r`/`\n` in `.url` files and HTML exports.
+3. **INV-FS-02 (Windows Filename & Reserved-Name Guard):** Strips `< > : " / \ | ? *` and control bytes, appends `_` to `CON/PRN/AUX/NUL/COM1-9/LPT1-9`, bounds length (`180`), and guards per-entry `OSError`.
+4. **INV-FS-03 (Single-CRLF `.url` & Collision Safety):** Writes `[InternetShortcut]\r\nURL=...\r\n` with single CRLF (`newline='\r\n'` avoiding CRCRLF) and non-destructive ` (2)` collision suffixes.
+5. **INV-SYNC-09 / INV-SLA-10:** Hardened `.gitignore`, 48h security acknowledgment (`support@lukasgeiger.com`), statutory limitation per § 521 BGB.
+
+## Entry Files
+- Product Skill & CLI Contract: `SKILL.md` (compatibility pointer: `llm.txt`)
+- Continuous Integration: `.github/workflows/ci.yml` (Windows, Ubuntu, macOS × Python 3.10–3.13)
+- Licensing & SBOM: `LICENSE`, `NOTICE`, `THIRD_PARTY_LICENSES.txt`
+- Governance: `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`
+
+## Related Projects (Ecosystem)
+- `13upto200/RSS-BOOKSTORE`: Chromium RSS/Atom bookmark extension with Windows `.url` Native Messaging sync
+- `13upto200/pic2pic`: Local-first batch image converter desktop app & CLI
+- `13upto200/PDFtoPDFocr`: Local OCR document processing and searchable PDF generation
+- `13upto200/SoftwareCenter`: Desktop shortcut organizer, launcher, and application registry
+- `13upto200/ExplorerPro`: Advanced desktop file management and spatial organization
+- `open201miles/filecommander-mcp`: Model Context Protocol local filesystem bridge

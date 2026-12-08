@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="100%" height="100%">
+  <title>FavExtract</title>
+  <desc>FavExtract - Local-First Browser Bookmark &amp; Windows .url Converter</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b14" />
+      <stop offset="45%" stop-color="#0d1424" />
+      <stop offset="100%" stop-color="#141a30" />
+    </linearGradient>
+    <linearGradient id="brandCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="40%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.85" />
+    </linearGradient>
+    <linearGradient id="flowLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.2" />
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.3" />
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="35" />
+    </filter>
+    <pattern id="gridDots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="0.9" fill="#94a3b8" opacity="0.07" />
+    </pattern>
+    <style>
+      .title {
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-weight: 900;
+        font-size: 50px;
+        fill: #ffffff;
+        letter-spacing: -1.5px;
+      }
+      .tagline {
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-weight: 500;
+        font-size: 16px;
+        fill: #94a3b8;
+        letter-spacing: 0.2px;
+      }
+      .badge-label {
+        font-family: 'JetBrains Mono', Consolas, monospace;
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: 0.5px;
+      }
+      .format-chip {
+        font-family: 'JetBrains Mono', Consolas, monospace;
+        font-weight: 700;
+        font-size: 12px;
+      }
+      .card-title {
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        fill: #f1f5f9;
+        letter-spacing: 0.3px;
+      }
+      .card-desc {
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-weight: 500;
+        font-size: 11.5px;
+        fill: #94a3b8;
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="280" rx="16" fill="url(#bgGrad)" />
+  <rect width="1200" height="280" rx="16" fill="url(#gridDots)" />
+  <circle cx="180" cy="140" r="130" fill="#0284c7" opacity="0.14" filter="url(#glow)" />
+  <circle cx="620" cy="60" r="110" fill="#7c3aed" opacity="0.12" filter="url(#glow)" />
+  <circle cx="1020" cy="170" r="140" fill="#059669" opacity="0.13" filter="url(#glow)" />
+  <rect x="0" y="0" width="1200" height="3.5" fill="url(#accentLine)" rx="1.75" />
+
+  <g transform="translate(60, 48)">
+    <g transform="translate(0, 0)">
+      <rect width="195" height="26" rx="13" fill="#1e293b" stroke="#334155" stroke-width="1" />
+      <circle cx="14" cy="13" r="5" fill="#38bdf8" />
+      <text x="26" y="17" class="badge-label" fill="#cbd5e1">13UPTO200 · DESKTOP</text>
+    </g>
+
+    <g transform="translate(0, 58)">
+      <text class="title">
+        Fav<tspan fill="url(#brandCyan)">Extract</tspan>
+      </text>
+      <rect x="276" y="-38" width="72" height="24" rx="6" fill="#0284c7" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1" />
+      <text x="312" y="-22" class="badge-label" fill="#38bdf8" text-anchor="middle">v1.0.0</text>
+    </g>
+
+    <text x="0" y="96" class="tagline">
+      Offline Browser Bookmark Exporter &amp; Windows .url Roundtrip Utility
+    </text>
+
+    <g transform="translate(0, 126)">
+      <g transform="translate(0, 0)">
+        <rect width="138" height="26" rx="6" fill="#0f172a" stroke="#059669" stroke-width="1" />
+        <circle cx="12" cy="13" r="4" fill="#34d399" />
+        <text x="23" y="17" class="badge-label" fill="#6ee7b7">ZERO-EGRESS</text>
+      </g>
+      <g transform="translate(148, 0)">
+        <rect width="176" height="26" rx="6" fill="#0f172a" stroke="#6366f1" stroke-width="1" />
+        <circle cx="12" cy="13" r="4" fill="#818cf8" />
+        <text x="23" y="17" class="badge-label" fill="#c7d2fe">HTTP(S) URL GUARD</text>
+      </g>
+      <g transform="translate(334, 0)">
+        <rect width="154" height="26" rx="6" fill="#0f172a" stroke="#d97706" stroke-width="1" />
+        <circle cx="12" cy="13" r="4" fill="#fbbf24" />
+        <text x="23" y="17" class="badge-label" fill="#fde68a">CLI + GUI + API</text>
+      </g>
+    </g>
+
+    <g transform="translate(0, 166)">
+      <text x="0" y="14" class="badge-label" fill="#64748b">ROUNDTRIP:</text>
+      <g transform="translate(82, 0)">
+        <rect x="0" y="0" width="58" height="20" rx="4" fill="#1e293b" />
+        <text x="29" y="14" class="format-chip" fill="#38bdf8" text-anchor="middle">HTML</text>
+        <rect x="64" y="0" width="58" height="20" rx="4" fill="#1e293b" />
+        <text x="93" y="14" class="format-chip" fill="#fbbf24" text-anchor="middle">JSON</text>
+        <rect x="128" y="0" width="54" height="20" rx="4" fill="#1e293b" />
+        <text x="155" y="14" class="format-chip" fill="#34d399" text-anchor="middle">.URL</text>
+        <rect x="188" y="0" width="96" height="20" rx="4" fill="#1e293b" />
+        <text x="236" y="14" class="format-chip" fill="#a855f7" text-anchor="middle">CLIPBOARD</text>
+      </g>
+    </g>
+  </g>
+
+  <path d="M 600 140 C 650 140, 675 90, 725 90" fill="none" stroke="url(#flowLine)" stroke-width="2" stroke-dasharray="4,4" />
+  <path d="M 600 140 C 650 140, 675 140, 725 140" fill="none" stroke="url(#flowLine)" stroke-width="2" />
+  <path d="M 600 140 C 650 140, 675 190, 725 190" fill="none" stroke="url(#flowLine)" stroke-width="2" stroke-dasharray="4,4" />
+
+  <g transform="translate(690, 42)">
+    <rect width="450" height="196" rx="14" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.2" />
+    <rect width="450" height="34" rx="14" fill="#0f172a" />
+    <path d="M 0 34 L 450 34" stroke="#1e293b" stroke-width="1" />
+    <circle cx="18" cy="17" r="4.5" fill="#ef4444" opacity="0.85" />
+    <circle cx="32" cy="17" r="4.5" fill="#f59e0b" opacity="0.85" />
+    <circle cx="46" cy="17" r="4.5" fill="#10b981" opacity="0.85" />
+    <text x="64" y="21" class="badge-label" fill="#94a3b8">BOOKMARK ROUNDTRIP · PURE PYTHON STDLIB</text>
+
+    <g transform="translate(18, 48)">
+      <rect width="118" height="132" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1" />
+      <rect x="12" y="12" width="94" height="22" rx="4" fill="#1e293b" />
+      <text x="59" y="27" class="badge-label" fill="#38bdf8" text-anchor="middle">1. PARSE</text>
+      <text x="14" y="55" class="card-title">Netscape HTML</text>
+      <text x="14" y="72" class="card-desc">Firefox JSON</text>
+      <text x="14" y="90" class="card-desc">UTF-8 / CP1252</text>
+      <text x="14" y="108" class="card-desc">Auto-Detect</text>
+      <rect x="12" y="114" width="94" height="12" rx="3" fill="#0284c7" fill-opacity="0.2" />
+      <text x="59" y="123" class="badge-label" font-size="8.5" fill="#38bdf8" text-anchor="middle">SAFE TREE</text>
+    </g>
+
+    <g transform="translate(142, 106)">
+      <path d="M 0 0 L 10 0 M 6 -4 L 10 0 L 6 4" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <g transform="translate(158, 48)">
+      <rect width="134" height="132" rx="8" fill="#0b1120" stroke="#6366f1" stroke-width="1" />
+      <rect x="12" y="12" width="110" height="22" rx="4" fill="#312e81" />
+      <text x="67" y="27" class="badge-label" fill="#c7d2fe" text-anchor="middle">2. GUARD</text>
+      <text x="14" y="55" class="card-title">URL &amp; Name Guard</text>
+      <text x="14" y="72" class="card-desc">HTTP(S) Allowlist</text>
+      <text x="14" y="90" class="card-desc">No CR/LF Injection</text>
+      <text x="14" y="108" class="card-desc">Reserved Safe</text>
+      <rect x="12" y="114" width="110" height="12" rx="3" fill="#6366f1" fill-opacity="0.25" />
+      <text x="67" y="123" class="badge-label" font-size="8.5" fill="#a5b4fc" text-anchor="middle">SINGLE CRLF</text>
+    </g>
+
+    <g transform="translate(298, 106)">
+      <path d="M 0 0 L 10 0 M 6 -4 L 10 0 L 6 4" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <g transform="translate(314, 48)">
+      <rect width="118" height="132" rx="8" fill="#0b1120" stroke="#059669" stroke-width="1" />
+      <rect x="12" y="12" width="94" height="22" rx="4" fill="#064e3b" />
+      <text x="59" y="27" class="badge-label" fill="#6ee7b7" text-anchor="middle">3. EXPORT</text>
+      <g transform="translate(14, 46)">
+        <text x="0" y="10" class="badge-label" fill="#34d399">✔</text>
+        <text x="16" y="10" class="card-desc">Folder Tree</text>
+        <text x="0" y="26" class="badge-label" fill="#38bdf8">✔</text>
+        <text x="16" y="26" class="card-desc">.url Shortcuts</text>
+        <text x="0" y="42" class="badge-label" fill="#fbbf24">✔</text>
+        <text x="16" y="42" class="card-desc">.url → HTML</text>
+        <text x="0" y="58" class="badge-label" fill="#a855f7">✔</text>
+        <text x="16" y="58" class="card-desc">Collision (N)</text>
+      </g>
+      <rect x="12" y="114" width="94" height="12" rx="3" fill="#059669" fill-opacity="0.25" />
+      <text x="59" y="123" class="badge-label" font-size="8.5" fill="#6ee7b7" text-anchor="middle">HEADLESS CLI</text>
+    </g>
+  </g>
+</svg>

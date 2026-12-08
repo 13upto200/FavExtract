@@ -1,0 +1,5 @@
+# Runtime-Abhängigkeiten: ausschließlich Python-Standardbibliothek (>= 3.10)
+# Keine externen Pflichtpakete erforderlich (tkinter, html.parser, json, urllib.parse, os, re, sys).
+#
+# Optional für Drag & Drop in der GUI:
+# tkinterdnd2>=0.3.0

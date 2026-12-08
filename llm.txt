@@ -1,0 +1,8 @@
+# llm.txt — Kompatibilitätsverweis für FavExtract
+
+Kanonischer Einstieg für LLMs und KI-Agenten:
+- Kurzer Projektkontext und Schnittstellen: [llms.txt](llms.txt)
+- Produkt-Skill (Aufgaben, CLI-Aufrufe, API, Grenzen & Ergebnisprüfung): [SKILL.md](SKILL.md)
+- Menschliche Dokumentation: [README.md](README.md) · [README_de.md](README_de.md)
+
+Hinweis: Diese Datei ist ausschließlich ein Kompatibilitätsverweis auf `llms.txt` und `SKILL.md` und führt keinen zweiten Wissensstand.
