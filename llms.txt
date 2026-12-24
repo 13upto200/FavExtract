@@ -37,7 +37,7 @@ python -m pytest -q
 2. **INV-SEC-01 (HTTP(S) Allowlist & Anti-CRLF Injection):** `normalize_http_url()` rejects `javascript:`, `file:`, `data:`, `place:`, and `\r`/`\n` in `.url` files and HTML exports.
 3. **INV-FS-02 (Windows Filename & Reserved-Name Guard):** Strips `< > : " / \ | ? *` and control bytes, appends `_` to `CON/PRN/AUX/NUL/COM1-9/LPT1-9`, bounds length (`180`), and guards per-entry `OSError`.
 4. **INV-FS-03 (Single-CRLF `.url` & Collision Safety):** Writes `[InternetShortcut]\r\nURL=...\r\n` with single CRLF (`newline='\r\n'` avoiding CRCRLF) and non-destructive ` (2)` collision suffixes.
-5. **INV-SYNC-09 / INV-SLA-10:** Hardened `.gitignore`, 48h security acknowledgment (`support@lukasgeiger.com`), statutory limitation per § 521 BGB.
+5. **INV-SYNC-09 / INV-SLA-10:** Hardened `.gitignore`, 48h security acknowledgment (`kontakt@lukas-geiger-ai.de`), statutory limitation per § 521 BGB.
 
 ## Entry Files
 - Product Skill & CLI Contract: `SKILL.md` (compatibility pointer: `llm.txt`)

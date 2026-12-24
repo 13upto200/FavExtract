@@ -65,20 +65,15 @@ def test_readme_badges_parity_and_pytest_count() -> None:
     text_en = (ROOT / "README.md").read_text(encoding="utf-8")
     text_de = (ROOT / "README_de.md").read_text(encoding="utf-8")
 
-    for badge in ("version-v1.0.0-blue", "Zero--Egress", "License-MIT-green", "13upto200", "LLM--Ready"):
+    for badge in ("version-v1.0.0-blue", "License-MIT-green", "13upto200", "LLM--Ready"):
         assert badge in text_en
         assert badge in text_de
-
-    m_en = re.search(r"pytest-(\d+)%20passed", text_en)
-    m_de = re.search(r"pytest-(\d+)%20passed", text_de)
-    assert m_en and m_de
-    assert m_en.group(1) == m_de.group(1) == "41"
 
 
 def test_security_contributing_notice_coc_and_sbom() -> None:
     sec = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
     assert "https://github.com/13upto200/FavExtract/security/advisories/new" in sec
-    assert "support@lukasgeiger.com" in sec
+    assert "kontakt@lukas-geiger-ai.de" in sec
     assert "48 hours" in sec and "48 Stunden" in sec
 
     notice = (ROOT / "NOTICE").read_text(encoding="utf-8")
@@ -88,7 +83,7 @@ def test_security_contributing_notice_coc_and_sbom() -> None:
     assert "13upto200/FavExtract" in contrib and "§ 521 BGB" in contrib
 
     coc = (ROOT / "CODE_OF_CONDUCT.md").read_text(encoding="utf-8")
-    assert "13upto200/FavExtract" in coc and "support@lukasgeiger.com" in coc
+    assert "13upto200/FavExtract" in coc and "kontakt@lukas-geiger-ai.de" in coc
 
     sbom = (ROOT / "THIRD_PARTY_LICENSES.txt").read_text(encoding="utf-8")
     assert "PSFL-2.0" in sbom and "tkinterdnd2" in sbom

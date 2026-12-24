@@ -1,5 +1,9 @@
 # Security Policy / Sicherheitsrichtlinie
 
+> **Response times:** This is a small open-source project. All response times named in this repository are goals, not commitments.
+>
+> **Antwortzeiten:** Dies ist ein kleines Open-Source-Projekt. Alle in diesem Repository genannten Antwortzeiten sind Ziele, keine Zusagen.
+
 [English](#english) | [Deutsch](#deutsch)
 
 ---
@@ -21,7 +25,7 @@ If you discover a potential security vulnerability in FavExtract, please do **no
 1. **GitHub Private Vulnerability Reporting (Preferred):**
    Open a confidential report at [Security > Advisories > Report a vulnerability](https://github.com/13upto200/FavExtract/security/advisories/new).
 2. **Direct Contact:**
-   Send an email to `support@lukasgeiger.com`.
+   Send an email to `kontakt@lukas-geiger-ai.de`.
 
 Please include:
 - Steps to reproduce the issue
@@ -66,7 +70,7 @@ Wenn du eine Sicherheitslücke in FavExtract vermutest, eröffne bitte **kein** 
 1. **GitHub Private Vulnerability Reporting (Bevorzugt):**
    Erstelle einen vertraulichen Bericht über [Security > Advisories > Report a vulnerability](https://github.com/13upto200/FavExtract/security/advisories/new).
 2. **Direkter Kontakt:**
-   Sende eine E-Mail an `support@lukasgeiger.com`.
+   Sende eine E-Mail an `kontakt@lukas-geiger-ai.de`.
 
 Bitte füge möglichst bei:
 - Schritte zur Reproduktion
