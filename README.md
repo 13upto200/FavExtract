@@ -8,8 +8,6 @@
 
 [![Version](https://img.shields.io/badge/version-v1.0.0-blue.svg)](pyproject.toml)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/pytest-41%20passed-brightgreen.svg)](tests/)
-[![Privacy](https://img.shields.io/badge/privacy-100%25%20Local--First%20%7C%20Zero--Egress-success.svg)](SECURITY.md)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Organization](https://img.shields.io/badge/13upto200-open--source-blue.svg)](https://github.com/13upto200)
 [![LLM Ready](https://img.shields.io/badge/LLM--Ready-SKILL.md%20%7C%20llms.txt-blueviolet.svg)](SKILL.md)

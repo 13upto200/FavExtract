@@ -19,7 +19,7 @@ We pledge to make participation in **FavExtract** (`13upto200/FavExtract`) a har
 
 ### Enforcement
 
-Project maintainers may remove or reject contributions that violate this Code of Conduct. Instances may be reported confidentially via [support@lukasgeiger.com](mailto:support@lukasgeiger.com).
+Project maintainers may remove or reject contributions that violate this Code of Conduct. Instances may be reported confidentially via [kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de).
 
 *Adapted from the Contributor Covenant, version 2.1.*
 
@@ -40,6 +40,6 @@ Wir verpflichten uns, die Mitwirkung an **FavExtract** (`13upto200/FavExtract`) 
 
 ### Durchsetzung
 
-Verstöße können vertraulich an [support@lukasgeiger.com](mailto:support@lukasgeiger.com) gemeldet werden.
+Verstöße können vertraulich an [kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de) gemeldet werden.
 
 *Angelehnt an den Contributor Covenant, Version 2.1.*
