@@ -141,10 +141,18 @@ def parse_firefox_json(path):
 
     Returns:
         Root BookmarkNode of the parsed bookmark tree.
+
+    Raises:
+        ValueError: If the JSON root value is not a JSON object.
     """
-    with open(path, 'r', encoding='utf-8') as f:
+    with open(path, 'r', encoding='utf-8-sig') as f:
         data = json.load(f)
-    return _firefox_node_to_bookmark(data)
+    if not isinstance(data, dict):
+        raise ValueError("Firefox bookmarks JSON root must be a JSON object.")
+    root = _firefox_node_to_bookmark(data)
+    if root is None:
+        return BookmarkNode('folder', 'ROOT')
+    return root
 
 
 def _firefox_node_to_bookmark(node):
@@ -154,25 +162,35 @@ def _firefox_node_to_bookmark(node):
         node: Dict from a Firefox bookmarks JSON file.
 
     Returns:
-        Corresponding BookmarkNode, or None for separators and place: URIs.
+        Corresponding BookmarkNode, or None for invalid entries, separators, and place: URIs.
     """
-    title = node.get('title', '')
-    node_type = node.get('type', '')
-    uri = node.get('uri', '')
+    if not isinstance(node, dict):
+        return None
+
+    title = node.get('title')
+    title = title if isinstance(title, str) else ''
+    node_type = node.get('type')
+    node_type = node_type if isinstance(node_type, str) else ''
+    uri = node.get('uri')
+    uri = uri if isinstance(uri, str) else ''
+
+    # Skip separators explicitly even if unexpected fields are present.
+    if node_type == 'text/x-moz-place-separator':
+        return None
 
     # Firefox types: text/x-moz-place-container (folder), text/x-moz-place (link)
     if node_type == 'text/x-moz-place-container' or 'children' in node:
         bm = BookmarkNode('folder', title or 'Ordner')
-        for child in node.get('children', []):
-            child_bm = _firefox_node_to_bookmark(child)
-            if child_bm is not None:
-                bm.children.append(child_bm)
+        children = node.get('children')
+        if isinstance(children, list):
+            for child in children:
+                child_bm = _firefox_node_to_bookmark(child)
+                if child_bm is not None:
+                    bm.children.append(child_bm)
         return bm
-    elif node_type == 'text/x-moz-place' and uri:
-        if uri.startswith('place:'):
+    if uri:
+        if uri.strip().lower().startswith('place:'):
             return None
-        return BookmarkNode('link', title or uri, uri)
-    elif uri:
         return BookmarkNode('link', title or uri, uri)
     return None
 
@@ -298,15 +316,35 @@ def sanitize_filename(name, replacement='_', max_len=180):
 
 
 def read_url_file(path):
-    """Read a Windows Internet Shortcut (.url) file and return a validated HTTP(S) URL."""
-    try:
-        with open(path, 'r', encoding='utf-8-sig', errors='replace') as f:
-            for line in f:
-                line = line.strip()
-                if line.upper().startswith('URL='):
-                    return normalize_http_url(line[4:])
-    except OSError:
-        pass
+    """Read a Windows Internet Shortcut (.url) file and return a validated HTTP(S) URL.
+
+    Tries utf-8-sig, utf-8, cp1252, and latin-1 encodings. Only accepts URL= entries
+    inside an [InternetShortcut] INI section (case-insensitive) and ignores comments.
+    """
+    content = None
+    for enc in ('utf-8-sig', 'utf-8', 'cp1252', 'latin-1'):
+        try:
+            with open(path, 'r', encoding=enc, errors='strict') as f:
+                content = f.read()
+            break
+        except UnicodeDecodeError:
+            continue
+        except OSError:
+            return None
+    if content is None:
+        return None
+
+    in_shortcut_section = False
+    for raw_line in content.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith((';', '#')):
+            continue
+        if line.startswith('[') and line.endswith(']'):
+            section = line[1:-1].strip().lower()
+            in_shortcut_section = section == 'internetshortcut'
+            continue
+        if in_shortcut_section and line.upper().startswith('URL='):
+            return normalize_http_url(line[4:])
     return None
 
 
@@ -363,8 +401,15 @@ def _export_node(node, lines, indent):
 
 
 def _escape_html(text):
-    """Escape special HTML characters in a string."""
-    return (text or '').replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+    """Escape special HTML characters and collapse CR/LF so output stays single-line."""
+    collapsed = re.sub(r'[\r\n]+', ' ', text or '')
+    return (
+        collapsed.replace('&', '&amp;')
+        .replace('<', '&lt;')
+        .replace('>', '&gt;')
+        .replace('"', '&quot;')
+        .replace("'", '&#39;')
+    )
 
 
 def ensure_unique_path(path):
@@ -381,22 +426,37 @@ def ensure_unique_path(path):
 
 
 def write_url_file(folder_path, title, href):
-    """Write a safe Windows Internet Shortcut (.url) file to a directory.
+    """Write a safe Windows Internet Shortcut (.url) file to a directory without overwriting.
 
     Rejects empty or unsafe URLs (non-http(s) or containing CR/LF) via normalize_http_url.
+    Enforces a maximum filename length of 180 characters including the '.url' extension
+    and opens the file exclusively ('x') to avoid TOCTOU overwrites.
     """
     safe_href = normalize_http_url(href)
     if not safe_href:
         return None
     os.makedirs(folder_path, exist_ok=True)
-    filename = sanitize_filename(title)
-    if not filename.lower().endswith('.url'):
-        filename += '.url'
-    full_path = ensure_unique_path(os.path.join(folder_path, filename))
+    raw_name = (title or "").strip()
+    if raw_name.lower().endswith('.url'):
+        filename = sanitize_filename(raw_name, max_len=180)
+    else:
+        filename = sanitize_filename(raw_name, max_len=176) + '.url'
+    base_path = os.path.join(folder_path, filename)
     content = "[InternetShortcut]\nURL=" + safe_href + "\n"
-    with open(full_path, 'w', encoding='utf-8', newline='\r\n') as f:
-        f.write(content)
-    return full_path
+    while True:
+        full_path = ensure_unique_path(base_path)
+        try:
+            with open(full_path, 'x', encoding='utf-8', newline='\r\n') as f:
+                f.write(content)
+            return full_path
+        except FileExistsError:
+            # Another writer created full_path between check and open; advance suffix.
+            stem, ext = os.path.splitext(full_path)
+            m = re.match(r"^(.*) \((\d+)\)$", stem)
+            if m:
+                base_path = f"{m.group(1)} ({int(m.group(2)) + 1}){ext}"
+            else:
+                base_path = f"{stem} (2){ext}"
 
 
 def _iter_tree_links(node, folder_parts=()):
@@ -529,13 +589,12 @@ class App(BaseApp):
 
     def _parse_drop_data(self, data):
         """Parse tkinterdnd2 drop data string into a list of file paths."""
-        if data.startswith('{'):
-            files = re.findall(r'\{([^}]+)\}', data)
-            if not files:
-                files = [data.strip('{}')]
-        else:
-            files = data.split()
-        return files
+        if not data:
+            return []
+        return [
+            braced if braced else plain
+            for braced, plain in re.findall(r'\{([^}]+)\}|(\S+)', data)
+        ]
 
     def _load_bookmark_file(self, path):
         """Load a bookmark file and populate the Treeview widget."""
